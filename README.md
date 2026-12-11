@@ -2,7 +2,7 @@
 
 RPG 2D en pixel art : explore, collectionne des cartes, combats en équipe de 3, et joue à deux en ligne avec un ami. Windows 10 ou 11.
 
-**[Télécharger le jeu](https://github.com/AurelienDulaurier/jeux-open-world/releases/latest/download/JeuxOpenWorld-setup.exe)**
+**[Télécharger le jeu](https://github.com/AurelienDulaurier/jeux-open-world/releases/latest/download/JeuxOpenWorld-setup.exe)** · [Guide : installer et jouer à deux](https://aureliendulaurier.github.io/jeux-open-world/)
 
 Windows peut afficher « Windows a protégé votre ordinateur » : *Informations complémentaires > Exécuter quand même*. Ensuite, le jeu se met à jour lui-même : à chaque lancement, il propose la nouvelle version s'il y en a une.
 
