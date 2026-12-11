@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeux Open World : télécharger et jouer</title>
+<style>
+  /* Guide à envoyer aux amis, comme celui de CinéCollection : télécharger, installer, jouer à deux.
+     Couleurs du thème du jeu (UiTheme) : fond nuit, texte parchemin, titres dorés. */
+  :root {
+    --bg: #0a090f;
+    --surface: #16142a;
+    --surface-2: #1e1b33;
+    --border: #5c472b;
+    --border-soft: #2f2a45;
+    --text: #e8dbc4;
+    --text-2: #b9b0c9;
+    --gold: #f0c761;
+    --gold-deep: #d8a13a;
+    --green: #80db80;
+    --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+  a { color: var(--gold); }
+  a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+
+  .hero {
+    padding: 3rem 0 2.6rem;
+    background:
+      radial-gradient(90% 120% at 15% 0%, #3a2a5a 0%, transparent 60%),
+      radial-gradient(70% 100% at 100% 100%, #3b2a14 0%, transparent 65%),
+      #100e1c;
+    border-bottom: 2px solid var(--border);
+  }
+  .hero .wrap { display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap; }
+  .hero svg.logo { width: 88px; height: 88px; flex: none; image-rendering: pixelated; }
+  .hero-text { flex: 1 1 320px; min-width: 0; }
+  h1 { margin: 0 0 .3rem; font: 800 clamp(2rem, 5.5vw, 3rem)/1.05 var(--display); color: var(--gold); letter-spacing: .01em; text-shadow: 0 3px 0 #000a; }
+  .hero p { margin: 0; color: var(--text-2); font-size: 1.08rem; max-width: 56ch; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1.4rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: linear-gradient(#f3cf6e, var(--gold-deep)); color: #1b1206;
+    font-weight: 800; font-size: 1.05rem; text-decoration: none;
+    padding: .85rem 1.3rem; border-radius: 10px;
+    border: 2px solid #7a5520; box-shadow: 0 4px 0 #5a3d12, 0 10px 24px #0008;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5a3d12; }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--text-2); font-size: .9rem; }
+
+  main { padding: 2.2rem 0 3rem; display: grid; gap: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.4rem; }
+  .card { background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 1.4rem 1.5rem; min-width: 0; box-shadow: inset 0 0 0 1px #0006; }
+  .card h2 { margin: 0 0 .9rem; font: 800 1.35rem/1.2 var(--display); color: var(--gold); display: flex; align-items: center; gap: .6rem; }
+  .card h2 svg { width: 28px; height: 28px; flex: none; }
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; counter-reset: step; }
+  ol.steps li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; counter-increment: step; }
+  ol.steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem;
+    background: var(--surface-2); border: 2px solid var(--gold-deep); color: var(--gold); font-weight: 800; border-radius: 8px;
+  }
+  .k { display: inline-block; padding: 0 .45rem; border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 6px; background: var(--surface-2); font: 600 .85rem/1.7 var(--mono); color: var(--text); }
+  .ui { color: var(--gold); font-weight: 700; }
+  .note { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--gold-deep); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--text-2); font-size: .95rem; }
+  .link { display: block; margin-top: .8rem; font: 500 .8rem/1.4 var(--mono); color: var(--text-2); word-break: break-all; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: .5rem .65rem; user-select: all; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1rem; }
+  .fact { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: 1rem 1.1rem; }
+  .fact b { display: block; color: var(--gold); margin-bottom: .2rem; }
+  .fact span { color: var(--text-2); font-size: .93rem; }
+
+  details { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: .2rem 1.1rem; }
+  details + details { margin-top: .6rem; }
+  summary { cursor: pointer; font-weight: 700; padding: .75rem 0; color: var(--text); }
+  summary::marker { color: var(--gold); }
+  details p { margin: 0 0 .9rem; color: var(--text-2); }
+  h3.section { margin: .4rem 0 .2rem; font: 800 1.3rem/1.2 var(--display); color: var(--gold); }
+  footer { border-top: 1px solid var(--border-soft); padding: 1.3rem 0 2rem; color: var(--text-2); font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <!-- Petite carte et épée en pixel art (dessinée ici, pas d'image à part). -->
+    <svg class="logo" viewBox="0 0 22 22" aria-hidden="true" shape-rendering="crispEdges">
+      <rect x="3" y="2" width="12" height="17" fill="#5c472b"/>
+      <rect x="4" y="3" width="10" height="15" fill="#16142a"/>
+      <rect x="5" y="4" width="8" height="8" fill="#3a2a5a"/>
+      <rect x="8" y="6" width="2" height="2" fill="#f0c761"/>
+      <rect x="7" y="8" width="4" height="3" fill="#f0c761"/>
+      <rect x="5" y="13" width="8" height="1" fill="#b9b0c9"/>
+      <rect x="5" y="15" width="6" height="1" fill="#b9b0c9"/>
+      <rect x="17" y="3" width="2" height="12" fill="#e8dbc4"/>
+      <rect x="18" y="3" width="1" height="12" fill="#b9b0c9"/>
+      <rect x="15" y="15" width="6" height="1" fill="#d8a13a"/>
+      <rect x="17" y="16" width="2" height="3" fill="#7a5520"/>
+      <rect x="17" y="19" width="2" height="1" fill="#d8a13a"/>
+    </svg>
+    <div class="hero-text">
+      <h1>Jeux Open World</h1>
+      <p>RPG en pixel art : explore le monde, collectionne des cartes, combats en équipe de 3… et joue à deux en ligne avec un ami.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/AurelienDulaurier/jeux-open-world/releases/latest/download/JeuxOpenWorld-setup.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
+          Télécharger pour Windows
+        </a>
+        <span class="meta">Windows 10 ou 11 · environ 50 Mo · toujours la dernière version</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="grid">
+    <section class="card" id="installer">
+      <h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0c761" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg>
+        Installer le jeu
+      </h2>
+      <ol class="steps">
+        <li><div>Clique sur <span class="ui">Télécharger pour Windows</span>, puis ouvre le fichier <span class="ui">JeuxOpenWorld-setup.exe</span>.</div></li>
+        <li><div>Si Windows affiche « Windows a protégé votre ordinateur » : clique sur <span class="ui">Informations complémentaires</span>, puis <span class="ui">Exécuter quand même</span>. C'est normal : le jeu n'est pas vendu dans un magasin, Windows ne le connaît pas.</div></li>
+        <li><div>L'installation se fait toute seule, sans mot de passe administrateur. Le jeu se lance à la fin, et une icône <span class="ui">Jeux Open World</span> apparaît sur le Bureau.</div></li>
+      </ol>
+      <p class="note"><b>Mises à jour automatiques</b> : à chaque lancement, le jeu regarde s'il existe une nouvelle version. Si oui, clique sur <span class="ui">Mettre à jour</span> : il sauvegarde ta partie, s'installe et se relance tout seul.</p>
+      <span class="link">https://github.com/AurelienDulaurier/jeux-open-world/releases/latest/download/JeuxOpenWorld-setup.exe</span>
+    </section>
+
+    <section class="card" id="a-deux">
+      <h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0c761" d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6m8 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6M2 19c0-3.3 2.7-6 6-6s6 2.7 6 6zm12.6 0a7.6 7.6 0 0 0-2.3-5.3A6 6 0 0 1 22 19z"/></svg>
+        Jouer à deux
+      </h2>
+      <ol class="steps">
+        <li><div>Chacun doit d'abord avancer un peu dans l'histoire : avoir le <span class="ui">classeur</span> et une <span class="ui">équipe de 3 cartes</span>.</div></li>
+        <li><div>L'un des deux (l'hôte) appuie sur <span class="k">Échap</span> (ou la roue dentée), ouvre <span class="ui">Multijoueur</span> et clique sur <span class="ui">Héberger</span>. Un code de 4 caractères s'affiche, par exemple <span class="k">KXP4</span> : il l'envoie à son ami.</div></li>
+        <li><div>L'ami ouvre aussi <span class="ui">Multijoueur</span>, tape le code et clique sur <span class="ui">Rejoindre</span> : il arrive dans le monde de l'hôte, juste à côté de lui.</div></li>
+        <li><div><b>Combat en duo</b> : quand l'hôte parle à un combattant, l'ami reçoit « Rejoindre le combat ? ». Chacun joue ses 2 premières cartes, à 4 contre 4.</div></li>
+      </ol>
+      <p class="note">Chacun garde sa partie : ses cartes, ses pièces et son sac restent les siens. Pas besoin d'être sur le même réseau ni d'ouvrir quoi que ce soit : tout passe par le serveur du jeu.</p>
+    </section>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>Ta partie est à l'abri</b><span>Les sauvegardes restent sur ton PC. Ni une mise à jour ni la désinstallation n'y touchent.</span></div>
+    <div class="fact"><b>Rien à payer</b><span>Le jeu, les mises à jour et le jeu à deux sont gratuits.</span></div>
+    <div class="fact"><b>Pas de compte</b><span>Pas d'inscription, pas d'e-mail : tu installes et tu joues.</span></div>
+  </div>
+
+  <section id="souci">
+    <h3 class="section">Un souci ?</h3>
+    <details>
+      <summary>Windows ou l'antivirus bloque le fichier</summary>
+      <p>Windows : <span class="ui">Informations complémentaires</span> puis <span class="ui">Exécuter quand même</span>. Si ton antivirus le met de côté, autorise-le : l'installeur n'a pas de certificat payant, c'est pour ça qu'il se méfie.</p>
+    </details>
+    <details>
+      <summary>« Connexion au serveur… » dure longtemps</summary>
+      <p>Le serveur du jeu s'endort quand personne ne joue et met environ une minute à se réveiller. Le jeu le réveille dès son lancement : attends un peu, ou réessaie dans un instant. Ensuite, tout va vite.</p>
+    </details>
+    <details>
+      <summary>« Héberger » est refusé</summary>
+      <p>Il faut le classeur et une équipe de 3 cartes : avance dans l'histoire (le marchand vend le classeur), puis réessaie.</p>
+    </details>
+    <details>
+      <summary>Le code ne marche pas</summary>
+      <p>Vérifie les 4 caractères (il n'y a jamais de I, L, O, 0 ni 1). Le code change à chaque partie, et il n'est plus valable si l'hôte a quitté. Vérifie aussi que vous avez tous les deux la dernière version (le jeu la propose au lancement).</p>
+    </details>
+    <details>
+      <summary>Désinstaller le jeu</summary>
+      <p>Paramètres de Windows &gt; Applications &gt; <span class="ui">Jeux Open World</span> &gt; Désinstaller. Ta sauvegarde est gardée dans <span class="k">%APPDATA%\Godot\app_userdata\Jeux Open World</span> : si tu réinstalles, tu retrouves ta partie.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Jeux Open World. Toutes les versions : <a href="https://github.com/AurelienDulaurier/jeux-open-world/releases">github.com/AurelienDulaurier/jeux-open-world</a></div>
+</footer>
+
+</body>
+</html>
